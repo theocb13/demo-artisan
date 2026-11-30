@@ -4,6 +4,8 @@ Site pour un artisan plombier chauffagiste : urgences 7j/7, tarifs transparents,
 
 **[Voir le site en ligne](https://demo-artisan-tau.vercel.app)**
 
+![Aperçu du site](docs/apercu.png)
+
 > Site de démonstration : « Ondin Plomberie Chauffage » est une entreprise fictive. L'adresse, le téléphone, l'équipe, les tarifs, les délais et les avis sont inventés, et aucune demande n'est réellement envoyée.
 
 ## Fonctionnalités
