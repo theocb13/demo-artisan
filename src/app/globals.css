@@ -112,3 +112,21 @@ body {
     animation: none !important;
   }
 }
+
+/* Badge démo : s'efface sur ordinateur dès qu'on fait défiler, pour ne masquer aucun contenu */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 768px) {
+    @keyframes badge-out {
+      to {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(0.5rem);
+      }
+    }
+    .demo-badge {
+      animation: badge-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 320px;
+    }
+  }
+}

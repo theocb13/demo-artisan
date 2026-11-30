@@ -29,12 +29,6 @@ export const photos = {
     credit: "Timur Shakerzianov",
     page: "https://unsplash.com/photos/a-man-working-on-a-pipe-in-a-wall-c314Gh8dXAo",
   },
-  chauffeEau: {
-    src: u("photo-1676210134190-3f2c0d5cf58d"),
-    alt: "Technicien réparant un chauffe-eau",
-    credit: "Timur Shakerzianov",
-    page: "https://unsplash.com/photos/a-man-fixing-a-water-heater-in-a-room-kxuz4YrLxSc",
-  },
   sdb: {
     src: u("photo-1749532125405-70950966b0e5"),
     alt: "Plombier intervenant dans une salle de bain",
@@ -47,11 +41,11 @@ export const photos = {
     credit: "Timur Shakerzianov",
     page: "https://unsplash.com/photos/a-man-working-on-a-pipe-in-a-cabinet-wzIjLL4KB-4",
   },
-  wc: {
-    src: u("photo-1676210134050-6f12c6898395"),
-    alt: "Artisan en gants rouges intervenant sur des WC",
-    credit: "Timur Shakerzianov",
-    page: "https://unsplash.com/photos/a-man-in-a-black-shirt-and-red-gloves-working-on-a-toilet-VAGbjhkxg6I",
+  salleDeBain: {
+    src: u("photo-1728975728593-b128b77fa813"),
+    alt: "Salle de bain rénovée, WC suspendu et lavabo blancs",
+    credit: "Murat Ts.",
+    page: "https://unsplash.com/photos/a-white-toilet-sitting-next-to-a-white-sink-pNs4T0QV1pY",
   },
   outils: {
     src: u("photo-1454988501794-2992f706932e"),

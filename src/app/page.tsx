@@ -30,11 +30,11 @@ const stats = [
 ];
 
 const gallery = [
-  { ...photos.sdb, caption: "Rénovation de salle de bain", cls: "md:col-span-2 md:row-span-2" },
+  { ...photos.salleDeBain, caption: "Rénovation de salle de bain", cls: "md:col-span-2 md:row-span-2" },
   { ...photos.evier, caption: "Remplacement de siphon", cls: "" },
   { ...photos.vanne, caption: "Mise en pression d'un circuit", cls: "" },
   { ...photos.chantier, caption: "Réseau neuf en rénovation", cls: "" },
-  { ...photos.wc, caption: "Dépannage WC", cls: "" },
+  { ...photos.robinet, caption: "Remplacement de robinetterie", cls: "" },
 ];
 
 const jsonLd = {
@@ -255,7 +255,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 md:px-8 md:py-28 lg:grid-cols-2 lg:items-center">
             <div className="reveal relative">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-mist">
-                <Image src={photos.chauffeEau.src} alt={photos.chauffeEau.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+                <Image src={photos.sdb.src} alt={photos.sdb.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
               </div>
               <div className="absolute -right-2 -bottom-6 hidden aspect-square w-[42%] overflow-hidden rounded-[1.5rem] border-[6px] border-white bg-mist shadow-xl md:block">
                 <Image src={photos.outils.src} alt={photos.outils.alt} fill sizes="20vw" className="object-cover" />
@@ -420,7 +420,7 @@ export default function Home() {
       </div>
 
       {/* Badge démo */}
-      <p className="fixed bottom-20 left-4 z-30 rounded-full bg-ink/90 px-3.5 py-2 text-xs font-medium text-white shadow-lg backdrop-blur md:right-4 md:bottom-4 md:left-auto">
+      <p className="demo-badge fixed bottom-20 left-4 z-30 rounded-full bg-ink/90 px-3.5 py-2 text-xs font-medium text-white shadow-lg backdrop-blur md:right-4 md:bottom-4 md:left-auto">
         Démo · site réalisé par <strong>Théo</strong>
       </p>
     </>
