@@ -31,11 +31,11 @@ export default function ProblemSelector() {
             >
               <span className="flex items-start justify-between">
                 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" strokeLinejoin="miter"><path d={x.icon} /></svg>
-                <span className="tag text-ink/50">{String(i + 1).padStart(2, "0")}</span>
+                <span className="tag text-ink/70">{String(i + 1).padStart(2, "0")}</span>
               </span>
               <span>
                 <span className="block text-lg leading-tight font-bold">{x.title}</span>
-                <span className="tag mt-1 block text-ink/60">{x.from}</span>
+                <span className="tag mt-1 block text-ink/70">{x.from}</span>
               </span>
               {x.urgent && <span className="tag absolute top-4 right-10 bg-alert px-1.5 py-0.5 text-[0.6rem] text-white md:right-12">Urgence</span>}
             </button>
