@@ -47,7 +47,7 @@ export default function ZoneChecker() {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center">
       <div className="flex flex-col gap-5">
-        <label htmlFor={id} className="font-display text-xl font-bold">
+        <label htmlFor={id} className="wide text-2xl">
           Votre commune ou code postal
         </label>
         <div className="relative">
@@ -62,7 +62,7 @@ export default function ZoneChecker() {
             placeholder="Ex. : La Garde ou 83130"
             autoComplete="address-level2"
             aria-describedby={`${id}-hint`}
-            className="min-h-14 w-full rounded-2xl border border-ink/15 bg-white pr-4 pl-12 text-lg"
+            className="min-h-14 w-full rounded-none border-2 border-ink/80 bg-white pr-4 pl-12 text-lg"
           />
         </div>
         <p id={`${id}-hint`} className="sr-only">Les communes correspondantes s&apos;affichent sous le champ.</p>
@@ -77,7 +77,7 @@ export default function ZoneChecker() {
                     setSelected(m.name);
                     setQuery(m.name);
                   }}
-                  className="min-h-11 rounded-full border border-ink/15 bg-white px-4 py-2 font-medium hover:border-blue hover:text-blue"
+                  className="min-h-11 rounded-none border-2 border-ink/80 bg-white px-4 py-2 font-medium hover:border-blue hover:text-blue"
                 >
                   {m.name} <span className="text-muted">({m.cp})</span>
                 </button>
@@ -88,7 +88,7 @@ export default function ZoneChecker() {
 
         <div aria-live="polite">
           {zone && (
-            <div className="flex flex-col gap-3 rounded-2xl bg-green-50 p-5 ring-1 ring-green-700/20">
+            <div className="flex flex-col gap-3 rounded-none bg-green-50 p-5 ring-1 ring-green-700/20">
               <p className="flex items-center gap-2 font-display text-xl font-bold text-green-800">
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
                 Oui, on intervient à {zone.name}
@@ -97,13 +97,13 @@ export default function ZoneChecker() {
                 <div><dt className="text-muted">Arrivée en urgence</dt><dd className="font-display text-2xl font-bold">~ {zone.delay} min</dd></div>
                 <div><dt className="text-muted">Déplacement</dt><dd className="font-display text-2xl font-bold">{zone.fee} €</dd></div>
               </dl>
-              <a href={company.phoneHref} className="mt-1 inline-flex w-fit items-center gap-2 rounded-xl bg-alert px-5 py-3 font-semibold text-white hover:bg-alert-dark">
+              <a href={company.phoneHref} className="mt-1 inline-flex w-fit items-center gap-2 rounded-none bg-alert px-5 py-3 font-semibold text-white hover:bg-alert-dark">
                 Appeler maintenant
               </a>
             </div>
           )}
           {notFound && (
-            <p className="rounded-2xl bg-alert-soft p-5 text-[15px] leading-relaxed">
+            <p className="rounded-none bg-alert-soft p-5 text-[15px] leading-relaxed">
               Cette commune n&apos;est pas dans notre zone habituelle. Appelez-nous au{" "}
               <a href={company.phoneHref} className="font-semibold underline">{company.phone}</a> : pour des travaux planifiés, on se déplace souvent plus loin.
             </p>
@@ -113,7 +113,7 @@ export default function ZoneChecker() {
         <p className="text-sm text-muted">{zones.length} communes desservies autour de {company.city}, de Bandol à Hyères.</p>
       </div>
 
-      <figure className="overflow-hidden rounded-3xl bg-mist">
+      <figure className="overflow-hidden rounded-none bg-mist">
         <svg viewBox="0 0 600 420" className="block h-auto w-full" role="img" aria-label="Carte schématique de la zone d'intervention autour de Toulon">
           <rect width="600" height="420" fill="#e3e9f0" />
           {/* mer */}

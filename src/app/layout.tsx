@@ -3,18 +3,19 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { company, photos } from "@/lib/data";
 
-// Polices auto-hébergées et préchargées, avec une police de secours aux mêmes dimensions (pas de décalage au chargement).
-const inter = localFont({
-  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
-  variable: "--font-inter",
-  weight: "100 900",
-  display: "swap",
-});
+// Polices auto-hébergées et préchargées : Archivo (largeur variable, titres étirés façon signalétique) et JetBrains Mono (données, prix).
 const archivo = localFont({
-  src: "../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2",
+  src: "../../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2",
   variable: "--font-archivo",
   weight: "100 900",
   display: "swap",
+});
+const mono = localFont({
+  src: "../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
+  variable: "--font-mono-jb",
+  weight: "100 800",
+  display: "swap",
+  preload: false,
 });
 
 const title = `${company.fullName} — Plombier chauffagiste à Toulon, urgence 7j/7 (site de démonstration)`;
@@ -43,12 +44,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d1f33",
+  themeColor: "#ffd000",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${inter.variable} ${archivo.variable} antialiased`}>
+    <html lang="fr" className={`${archivo.variable} ${mono.variable} antialiased`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );

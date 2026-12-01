@@ -14,9 +14,9 @@ const urgencies = [
 const homes = ["Maison", "Appartement", "Local professionnel"] as const;
 const callbacks = ["Dès que possible", "Matin (8 h – 12 h)", "Après-midi (14 h – 18 h)", "Soir (18 h – 20 h)"] as const;
 
-const field = "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-base font-normal";
+const field = "w-full rounded-none border-2 border-ink/80 bg-white px-4 py-3 text-base font-normal";
 const chip =
-  "block h-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-left transition-colors peer-checked:border-blue peer-checked:bg-blue/5 peer-checked:ring-1 peer-checked:ring-blue peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue hover:border-ink/30";
+  "block h-full rounded-none border border-ink/10 bg-white px-4 py-3.5 text-left transition-colors peer-checked:border-blue peer-checked:bg-blue/5 peer-checked:ring-1 peer-checked:ring-blue peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue hover:border-ink/30";
 
 export default function QuoteForm() {
   const [step, setStep] = useState<Step>(1);
@@ -45,7 +45,7 @@ export default function QuoteForm() {
 
   if (done && service && urgency) {
     return (
-      <div className="rounded-3xl bg-white p-8 ring-1 ring-ink/10 md:p-12" role="status" aria-live="polite">
+      <div className="rounded-none bg-white p-8 border-2 border-ink md:p-12" role="status" aria-live="polite">
         <div className="mx-auto flex max-w-xl flex-col items-center gap-5 text-center">
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-blue text-white">
             <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
@@ -59,8 +59,8 @@ export default function QuoteForm() {
               <>Vous seriez rappelé au {f.phone} ({f.callback.toLowerCase()}) pour convenir d&apos;une visite.</>
             )}
           </p>
-          <p className="rounded-xl bg-mist px-4 py-3 text-sm text-muted">Démonstration : aucune demande n&apos;a été envoyée.</p>
-          <button type="button" onClick={reset} className="min-h-12 rounded-xl border border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-white">
+          <p className="rounded-none bg-mist px-4 py-3 text-sm text-muted">Démonstration : aucune demande n&apos;a été envoyée.</p>
+          <button type="button" onClick={reset} className="min-h-12 rounded-none border border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-white">
             Nouvelle demande
           </button>
         </div>
@@ -71,7 +71,7 @@ export default function QuoteForm() {
   const labels = ["Votre besoin", "Votre logement", "Vos coordonnées"];
 
   return (
-    <div className="rounded-3xl bg-white p-5 ring-1 ring-ink/10 md:p-10">
+    <div className="rounded-none bg-white p-5 border-2 border-ink md:p-10">
       <ol className="mb-8 grid grid-cols-3 gap-2" aria-label="Étapes de la demande">
         {labels.map((label, i) => {
           const n = (i + 1) as Step;
@@ -128,11 +128,11 @@ export default function QuoteForm() {
             </div>
           </fieldset>
           {f.urgency === "urgent" && (
-            <p className="rounded-2xl bg-alert-soft p-4 text-[15px] leading-relaxed">
+            <p className="rounded-none bg-alert-soft p-4 text-[15px] leading-relaxed">
               <strong>Fuite importante ?</strong> Coupez l&apos;arrivée d&apos;eau au compteur en attendant. <strong>Odeur de gaz ?</strong> Quittez le logement et appelez l&apos;urgence sécurité gaz au 0 800 47 33 33.
             </p>
           )}
-          <button type="submit" className="min-h-12 self-start rounded-xl bg-blue px-7 py-3.5 font-semibold text-white hover:bg-blue-dark">
+          <button type="submit" className="min-h-12 self-start rounded-none bg-blue px-7 py-3.5 font-semibold text-white hover:bg-blue-dark">
             Continuer
           </button>
         </form>
@@ -152,7 +152,7 @@ export default function QuoteForm() {
               {homes.map((h) => (
                 <label key={h} className="cursor-pointer">
                   <input type="radio" name="home" value={h} checked={f.home === h} onChange={() => set("home", h)} className="peer sr-only" />
-                  <span className="block rounded-full border border-ink/15 px-4 py-2.5 transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue hover:border-ink/40">
+                  <span className="block rounded-none border-2 border-ink/80 px-4 py-2.5 transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue hover:border-ink/40">
                     {h}
                   </span>
                 </label>
@@ -179,10 +179,10 @@ export default function QuoteForm() {
             />
           </label>
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={() => setStep(1)} className="min-h-12 rounded-xl border border-ink/15 px-6 py-3 font-semibold hover:border-ink/40">
+            <button type="button" onClick={() => setStep(1)} className="min-h-12 rounded-none border-2 border-ink/80 px-6 py-3 font-semibold hover:border-ink/40">
               Retour
             </button>
-            <button type="submit" className="min-h-12 rounded-xl bg-blue px-7 py-3.5 font-semibold text-white hover:bg-blue-dark">
+            <button type="submit" className="min-h-12 rounded-none bg-blue px-7 py-3.5 font-semibold text-white hover:bg-blue-dark">
               Continuer
             </button>
           </div>
@@ -233,11 +233,11 @@ export default function QuoteForm() {
               </label>
             )}
             <p className="text-xs leading-relaxed text-muted">Vos coordonnées servent uniquement à traiter votre demande. Démonstration : rien n&apos;est envoyé.</p>
-            <button type="button" onClick={() => setStep(2)} className="min-h-12 self-start rounded-xl border border-ink/15 px-6 py-3 font-semibold hover:border-ink/40">
+            <button type="button" onClick={() => setStep(2)} className="min-h-12 self-start rounded-none border-2 border-ink/80 px-6 py-3 font-semibold hover:border-ink/40">
               Retour
             </button>
           </fieldset>
-          <aside className="flex flex-col gap-4 self-start rounded-2xl bg-paper p-6" aria-label="Récapitulatif">
+          <aside className="flex flex-col gap-4 self-start rounded-none bg-paper p-6" aria-label="Récapitulatif">
             <p className="text-sm font-semibold tracking-wide text-blue uppercase">Votre demande</p>
             <dl className="flex flex-col gap-3 text-[15px]">
               <div className="flex justify-between gap-4"><dt className="text-muted">Besoin</dt><dd className="text-right font-medium">{service.title}</dd></div>
@@ -245,7 +245,7 @@ export default function QuoteForm() {
               <div className="flex justify-between gap-4"><dt className="text-muted">Logement</dt><dd className="font-medium">{f.home}</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-muted">Commune</dt><dd className="text-right font-medium">{f.city}</dd></div>
             </dl>
-            <button type="submit" className={`mt-2 min-h-12 rounded-xl px-6 py-3 font-semibold text-white ${urgency.id === "urgent" ? "bg-alert hover:bg-alert-dark" : "bg-blue hover:bg-blue-dark"}`}>
+            <button type="submit" className={`mt-2 min-h-12 rounded-none px-6 py-3 font-semibold text-white ${urgency.id === "urgent" ? "bg-alert hover:bg-alert-dark" : "bg-blue hover:bg-blue-dark"}`}>
               {urgency.id === "urgent" ? "Être rappelé en urgence" : "Envoyer ma demande"}
             </button>
             <p className="text-xs text-muted">Devis gratuit et sans engagement.</p>

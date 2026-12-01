@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { pricing, zones } from "@/lib/data";
 
 type Job = keyof typeof pricing.jobs;
@@ -15,12 +15,22 @@ const moments: { id: Moment; label: string; sub: string }[] = [
 const euros = (n: number) => `${Math.round(n / 5) * 5} €`;
 
 const card =
-  "block h-full rounded-2xl border border-ink/10 bg-white px-4 py-3.5 text-left transition-colors peer-checked:border-blue peer-checked:bg-blue/5 peer-checked:ring-1 peer-checked:ring-blue peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue hover:border-ink/30";
+  "block h-full rounded-none border-2 border-ink bg-white px-4 py-3.5 text-left transition-colors peer-checked:bg-jaune peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue hover:bg-jaune/30";
 
 export default function Estimator() {
   const [job, setJob] = useState<Job>("fuite");
   const [moment, setMoment] = useState<Moment>("jour");
   const [zone, setZone] = useState(zones[0].name);
+
+  // Pré-sélection depuis le sélecteur de problème (« Estimer précisément »).
+  useEffect(() => {
+    const on = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (id in pricing.jobs) setJob(id as Job);
+    };
+    window.addEventListener("ondin:estimate", on);
+    return () => window.removeEventListener("ondin:estimate", on);
+  }, []);
 
   const j = pricing.jobs[job];
   const z = zones.find((x) => x.name === zone)!;
@@ -29,10 +39,10 @@ export default function Estimator() {
   const max = z.fee + j.max * k;
 
   return (
-    <div className="grid overflow-hidden rounded-3xl bg-white ring-1 ring-ink/10 lg:grid-cols-[minmax(0,1fr)_380px]">
+    <div className="grid overflow-hidden rounded-none border-2 border-ink bg-white lg:grid-cols-[minmax(0,1fr)_380px]">
       <div className="flex flex-col gap-8 p-6 md:p-10">
         <fieldset>
-          <legend className="mb-3 font-display text-lg font-bold">1. Votre problème</legend>
+          <legend className="mb-3 tag text-muted">1. Votre problème</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {(Object.keys(pricing.jobs) as Job[]).map((id) => (
               <label key={id} className="cursor-pointer">
@@ -45,7 +55,7 @@ export default function Estimator() {
           </div>
         </fieldset>
         <fieldset>
-          <legend className="mb-3 font-display text-lg font-bold">2. Quand ?</legend>
+          <legend className="mb-3 tag text-muted">2. Quand ?</legend>
           <div className="grid gap-2 sm:grid-cols-3">
             {moments.map((m) => (
               <label key={m.id} className="cursor-pointer">
@@ -59,8 +69,8 @@ export default function Estimator() {
           </div>
         </fieldset>
         <label className="flex flex-col gap-3">
-          <span className="font-display text-lg font-bold">3. Votre commune</span>
-          <select value={zone} onChange={(e) => setZone(e.target.value)} className="min-h-12 rounded-xl border border-ink/15 bg-white px-4 text-base">
+          <span className="tag text-muted">3. Votre commune</span>
+          <select value={zone} onChange={(e) => setZone(e.target.value)} className="min-h-12 rounded-none border-2 border-ink/80 bg-white px-4 text-base">
             {zones.map((x) => (
               <option key={x.name} value={x.name}>
                 {x.name} ({x.cp})
@@ -71,8 +81,8 @@ export default function Estimator() {
       </div>
 
       <div className="flex flex-col gap-5 bg-ink p-6 text-white md:p-10" aria-live="polite">
-        <p className="text-sm font-semibold tracking-[0.14em] text-sky uppercase">Estimation</p>
-        <p className="font-display text-5xl font-extrabold tracking-tight tabular-nums">
+        <p className="tag text-sky">Estimation · prix TTC</p>
+        <p className="wide text-5xl tabular-nums text-jaune">
           {euros(min)} <span className="text-white/60">–</span> {euros(max)}
         </p>
         <p className="text-white/80">{j.hint}</p>
@@ -84,7 +94,7 @@ export default function Estimator() {
         <p className="text-xs leading-relaxed text-white/70">
           Prix TTC indicatifs (TVA 10 %). Le prix ferme est toujours annoncé sur place, avant de commencer. Déplacement déduit si vous acceptez la réparation.
         </p>
-        <a href="#devis" className="mt-auto rounded-xl bg-white px-6 py-3.5 text-center font-semibold text-ink transition-colors hover:bg-sky">
+        <a href="#devis" className="mt-auto rounded-none bg-jaune px-6 py-4 text-center font-bold text-ink uppercase transition-colors hover:bg-white">
           Demander ce dépannage
         </a>
       </div>
