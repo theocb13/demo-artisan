@@ -373,7 +373,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="flex flex-col gap-4 border-t-2 border-white/15 py-8 text-sm text-white/70 md:flex-row md:items-center md:justify-between">
             <p>
-              <strong className="font-bold text-white">Site de démonstration réalisé par Théo</strong>, développeur web freelance. {company.fullName} est une entreprise fictive : adresse, téléphone, SIRET et avis sont inventés.
+              <strong className="font-bold text-white">Site de démonstration réalisé par <a href="https://theo-dev-silk.vercel.app" className="underline underline-offset-4">Théo</a></strong>, développeur web freelance. {company.fullName} est une entreprise fictive : adresse, téléphone, SIRET et avis sont inventés.
             </p>
             <Link href="/mentions-legales" className="shrink-0 underline underline-offset-4 hover:text-white">Mentions légales</Link>
           </div>
@@ -397,9 +397,9 @@ export default function Home() {
         <a href="#devis" className="flex min-h-14 items-center bg-ink px-5 font-bold text-white uppercase">Devis</a>
       </div>
 
-      <p className="demo-badge tag fixed bottom-4 left-4 z-30 hidden border-2 border-ink bg-white px-3 py-2 md:block">
+      <a href="https://theo-dev-silk.vercel.app" className="demo-badge tag fixed bottom-4 left-4 z-30 hidden border-2 border-ink bg-white px-3 py-2 md:block hover:underline">
         Démo · site réalisé par Théo
-      </p>
+      </a>
     </>
   );
 }
